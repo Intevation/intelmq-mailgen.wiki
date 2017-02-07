@@ -82,10 +82,10 @@ As we can see, this Data is reporting a `malicious-code` activity. We assume it 
 X-ARF Messages in different formats share a set of fields, these can be populated by Mailgen in some cases.
 All Formats known to us contain:
 ```
-Reported-From                   reports@example.com
-Report-ID                       UUID@example.com
-Date                            time.source # This is the value of IntelMQs time.source field, conversion to RFC 3339 not necessary
-TLP                             none # This field cannot be determined, yet. The integration of TLP into IntelMQ is in discussion: https://github.com/certtools/intelmq/issues/252
+Reported-From           reports@example.com
+Report-ID               UUID@example.com
+Date                    time.source # This is the value of IntelMQs time.source field, conversion to RFC 3339 not necessary
+TLP                     none # This field cannot be determined, yet. The integration of TLP into IntelMQ is in discussion: https://github.com/certtools/intelmq/issues/252
 User-Agent              IntelMQ-Mailgen # The User-Agent of the X-Arf generating Software
 Attachment              none # If no Attachment exists, this must be none
 Version                 0.2 # Most likely always 0.2, Version is Optional
@@ -111,7 +111,8 @@ Feedback-Link:                  none # Cannot be determined
 ```
 
 ## Result
-When mapping the aforementioned data according to these two maps, the following Datasets are the Result
+When mapping the aforementioned data according to these two maps, the following two datasets are the result
+(without X-ARF specific headers and MIME encoding / boundaries)
 
 Dataset 1:
 ```
