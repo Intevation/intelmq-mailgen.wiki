@@ -159,6 +159,12 @@ as defined in `abuse_malware-attack_0.1.4`, specially interesting would be
  * `source.port`
  * `source.reverse_dns`
 
+Alternatively considering [abuse_bot-infection_0.1.0.json](https://github.com/xarf/xarf-schemata/blob/master/abuse_bot-infection_0.1.0.json), we could still miss:
+ * `classification.type` or other classification details not covered in `Category` and `Report-Type`.
+ * `destination.port`
+ * `protocol.transport`
+ * `source.reverse_dns`
+
 Some values in the original report offer additional information,
 but can also be derived from others:
 
