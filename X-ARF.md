@@ -1,4 +1,4 @@
-**DRAFT work in progress**
+**DRAFT**
 # X-ARF
 Aim: Define and document 
  * A transformation of IntelMQ events into X-ARF format (emails).
@@ -7,12 +7,14 @@ Aim: Define and document
 [X-ARF](x-arf.org) is an email based format. The core unit is a single report 
 in one of [the available X-ARF schemas](https://github.com/xarf/xarf-schemata).
 
+IntelMQ's events have [harmonised internal values](https://github.com/certtools/intelmq/blob/master/intelmq/etc/harmonization.conf).
+
 Thus our transformation has only be defined for a single X-ARF report.
 All other X-ARF variants can be derived from it.
 
 ## Data
 
-As first example we consider [Shadowserver-Botnet-drone](https://www.shadowserver.org/wiki/pmwiki.php/Services/Botnet-Drone-Hadoop) data.
+As first example we consider [Shadowserver-Botnet-drone](https://www.shadowserver.org/wiki/pmwiki.php/Services/Botnet-Drone-Hadoop) data. (Attention: the description of the format on the Shadowserver site itself is sometimes outdated compared to the data that is actually send.)
 ```CSV
 #EXAMPLE DATA -- IP's and ASN where pseudonomized
 
@@ -149,6 +151,29 @@ Attachment: none
 
 We can see that some information is lost from intelmq-event to X-ARF
 as defined in `abuse_malware-attack_0.1.4`, specially interesting would be
+ * `classification.type` or other classification details not covered in `Category` and `Report-Type`.
  * `malware.name`
- * TODO
+ * `destination.ip`
+ * `destination.port`
+ * `protocol.transport`
+ * `source.port`
+ * `source.reverse_dns`
 
+Some values in the original report offer additional information,
+but can also be derived from others:
+
+* destination.ip and time.observation determines
+ * `destination.asn`
+ * `destination.geolocation.cc`
+
+* source.ip and time.observation determines
+ * `source.asn`
+ * `source.geolocation.cc`
+ * `source.geolocation.city`
+ * `source.geolocation.region`
+
+
+Some values are internal to IntelMQ and others would usually be left out of 
+a report to be send externally:
+ * `time.observation` is the datetime when the report data entered IntelMQ.
+ * `extra` potentially contains internal information
