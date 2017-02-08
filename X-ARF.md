@@ -1,15 +1,19 @@
+**DRAFT work in progress**
 # X-ARF
+Aim: Define and document 
+ * A transformation of IntelMQ events into X-ARF format (emails).
+ * (later) a transformation of X-ARF format (emails) into IntelMQ events.
 
-IntelMQ-Mailgen is supposed to be capable of the generation of E-Mail in X-ARF format.
-Although X-ARF is capable of containing multiple events in one E-Mail (Bulk), the most common scenario seems to be the Plain X-ARF message which does only contain one single event. This Plain message shall be the first type of
-X-ARF supported by IntelMQ-Mailgen.
+[X-ARF](x-arf.org) is an email based format. The core unit is a single report 
+in one of [the available X-ARF schemas](https://github.com/xarf/xarf-schemata).
 
+Thus our transformation has only be defined for a single X-ARF report.
+All other X-ARF variants can be derived from it.
 
 ## Data
 
-In order to generate X-ARF, we need to have a look at the incoming data for IntelMQ. A common input is data from Shadowserver.
-
-```
+As first example we consider [Shadowserver-Botnet-drone](https://www.shadowserver.org/wiki/pmwiki.php/Services/Botnet-Drone-Hadoop) data.
+```CSV
 #EXAMPLE DATA -- IP's and ASN where pseudonomized
 
 "timestamp","ip","port","asn","geo","region","city","hostname","type","infection","url","agent","cc_ip","cc_port","cc_asn","cc_geo","cc_dns","count","proxy","application","p0f_genre","p0f_detail","machine_name","id","naics","sic","cc_naics","cc_sic","sector","cc_sector","ssl_cipher","family","tag","public_source"
@@ -17,8 +21,9 @@ In order to generate X-ARF, we need to have a look at the incoming data for Inte
 "2016-07-24 00:00:01","198.51.100.176",7960,3320,"DE","NORDRHEIN-WESTFALEN","BONN","198-51-100-176.example.net","udp","zeroaccess",,,"198.51.100.221",16471,22773,"US",,,,,,,,,0,0,517510,737415,,"Commercial Facilities",,,,
 ```
 
-This data is read by IntelMQ and transformed into IntelMQ-Format:
-```
+The current configuration of IntelMQ (as of 2017-02-08) will parse the above
+data into IntelMQ "events" like
+```json
 # RESULT IN INTELMQ
 
 # Dataset 1
@@ -35,7 +40,7 @@ This data is read by IntelMQ and transformed into IntelMQ-Format:
 	"feed.url": "file://localhost/tmp/sserver.csv",
 	"malware.name": "bitdefender-ramnit",
 	"raw": "THIS IS A VERY LONG BASE64 VALUE CONTAINING THE ORIGNAL CSV-ROW",
-	"source.asn": 31334
+	"source.asn": 31334,
 	"source.geolocation.cc": "DE",
 	"source.geolocation.city": "BREMEN",
 	"source.geolocation.region": "BREMEN",
@@ -61,7 +66,7 @@ This data is read by IntelMQ and transformed into IntelMQ-Format:
 	"malware.name": "zeroaccess",
 	"protocol.transport": "udp",
 	"raw": "THIS IS A VERY LONG BASE64 VALUE CONTAINING THE ORIGNAL CSV-ROW",
-	"source.asn": 3320
+	"source.asn": 3320,
 	"source.geolocation.cc": "DE",
 	"source.geolocation.city": "BONN",
 	"source.geolocation.region": "NORDRHEIN-WESTFALEN",
@@ -142,9 +147,8 @@ Source-Type: ipv4
 Attachment: none
 ```
 
-We can see a lot of information of the originating event is lost in the 
-conversion. Thus it seems to be reasonable to add this data as an attachment.
-When adding data, it needs to be taken into account that not every field 
-within IntelMQ is allowed to be shared.
+We can see that some information is lost from intelmq-event to X-ARF
+as defined in `abuse_malware-attack_0.1.4`, specially interesting would be
+ * `malware.name`
+ * TODO
 
-How this data is attached to the Message the best way needs to be determined.
