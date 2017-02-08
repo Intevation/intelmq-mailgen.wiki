@@ -178,8 +178,12 @@ but can also be derived from others:
  * `source.geolocation.city`
  * `source.geolocation.region`
 
-
 Some values are internal to IntelMQ and others would usually be left out of 
 a report to be send externally:
  * `time.observation` is the datetime when the report data entered IntelMQ.
  * `extra` potentially contains internal information
+
+## other X-ARF schemes
+Can we find or define other schemes that provide a better fit?
+
+ * https://github.com/dfn-certling/xarf-schemata
