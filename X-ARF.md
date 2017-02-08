@@ -86,8 +86,11 @@ As we can see, this Data is reporting a `malicious-code` activity. We assume it 
 ## Mapping
 
 ### Format independent Mapping
-X-ARF Messages in different formats share a set of fields, these can be populated by Mailgen in some cases.
-All Formats known to us contain:
+Known stable X-ARF schemas share a set of fields.
+We assume those fields to be the same over all X-ARF schemas and
+suggest to clearly state a common subsets of fields in the next iteration of
+the X-ARF specification.
+
 ```
 Reported-From           reports@example.com
 Report-ID               UUID@example.com
