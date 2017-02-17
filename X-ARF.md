@@ -186,6 +186,13 @@ a report to be send externally:
  * `time.observation` is the datetime when the report data entered IntelMQ.
  * `extra` potentially contains internal information
 
+## New schema for bot-infection.
+As some fields are missing, we've created an updated schema for X-ARF bot-infections.
+See: https://github.com/Intevation/xarf-schemata/blob/master/abuse_bot-infection_0.2.0_unstable.json
+
+To use this schema, one can use this URL:
+https://raw.githubusercontent.com/Intevation/xarf-schemata/master/abuse_bot-infection_0.2.0_unstable.json
+
 ## other X-ARF schemes
 Can we find or define other schemes that provide a better fit?
 
