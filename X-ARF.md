@@ -190,6 +190,8 @@ a report to be send externally:
 As some fields are missing, we've created an updated schema for X-ARF bot-infections.
 See: https://github.com/Intevation/xarf-schemata/blob/master/abuse_bot-infection_0.2.0_unstable.json
 
+The changes to 0.1.0 are documented in https://github.com/Intevation/xarf-schemata/blob/master/abuse_bot-infection_0.2.0_unstable.json.README.md
+
 To use this schema, one can use this URL:
 https://raw.githubusercontent.com/Intevation/xarf-schemata/master/abuse_bot-infection_0.2.0_unstable.json
 
