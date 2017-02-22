@@ -199,3 +199,8 @@ https://raw.githubusercontent.com/Intevation/xarf-schemata/master/abuse_bot-infe
 Can we find or define other schemes that provide a better fit?
 
  * https://github.com/dfn-certling/xarf-schemata
+
+## Considerations on X-ARF BULK
+
+We've had the chance to see some X-ARF messages using the abuse_bot-infection_0.1.0.json scheme and BULK format.
+They seem to carry a high amount of duplicated data, such as the E-Mail Texts. In addition the carry some extra Payload like the destination port in the data which is attached to the X-ARF message. Our proposed schema contains this data as a real X-ARF field. Other data, like the destination-ip which is supported by the 0.1.0 schema is left out from the X-ARF message, but also included within the attachment. 
